@@ -13,7 +13,7 @@ interface BusinessHours {
   timeSlots: TimeSlot[]
 }
 
-type ImageCategory = 
+export type ImageCategory = 
   | 'food'           // 料理の画像
   | 'drink'          // ドリンクの写真
   | 'interiorFull'   // 内観(全体)
@@ -1514,8 +1514,9 @@ const StoreInfoForm = ({ storeId, initialData, onCancel }: StoreInfoFormProps = 
         menuImages: [],
         googleMapLink: '',
         postalCode: '',
-        address: '',
-          reservationLinks: {},
+        address1: '',
+        address2: '',
+        reservationLinks: {},
         businessHours: daysOfWeek.map(day => ({
           day,
           isClosed: false,

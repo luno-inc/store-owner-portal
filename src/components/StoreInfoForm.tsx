@@ -805,6 +805,7 @@ const StoreInfoForm = () => {
         })),
         tags: {
           category: [],
+          restaurantType: [],
           priceRange: [],
           useCase: [],
           atmosphere: [],
@@ -1460,9 +1461,9 @@ const StoreInfoForm = () => {
                           </div>
                         )}
                       </div>
-                          <span className="text-gray-500 text-sm">〜</span>
+                      <span className="text-gray-500 text-sm">〜</span>
                       {/* 終了時間 */}
-                          <div className="relative flex-1 sm:w-24">
+                      <div className="relative flex-1 sm:w-24">
                         <button
                           type="button"
                           onClick={() => handleOpenTimePicker(dayIndex, slotIndex, 'closeTime')}
@@ -1538,7 +1539,6 @@ const StoreInfoForm = () => {
                             </div>
                           </div>
                         )}
-                      </div>
                       </div>
                       <div className="flex gap-2 sm:ml-2">
                         {hours.timeSlots.length > 1 && (

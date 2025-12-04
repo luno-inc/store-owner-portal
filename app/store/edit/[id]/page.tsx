@@ -3,7 +3,7 @@
 import { redirect, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { supabaseBrowser } from '@/lib/supabase/browser'
-import StoreInfoForm from '@/components/StoreInfoForm'
+import StoreInfoForm, { type ImageCategory } from '@/components/StoreInfoForm'
 import PageLayout from '@/components/PageLayout'
 
 interface StoreData {
@@ -139,7 +139,9 @@ export default function EditStorePage({ params }: { params: { id: string } }) {
       if (typeof reservationLinks[0] === 'string') {
         console.log('[convertReservationLinks] 文字列配列を検出、各要素をパース')
         const converted: { [siteName: string]: string } = {}
-        reservationLinks.forEach((item: string) => {
+        // 型ガード: reservationLinksがstring[]であることを明示
+        const stringArray: string[] = reservationLinks.filter((item): item is string => typeof item === 'string')
+        stringArray.forEach((item: string) => {
           try {
             const parsed = JSON.parse(item)
             if (typeof parsed === 'object' && parsed !== null && 'siteName' in parsed && 'url' in parsed) {
@@ -158,7 +160,9 @@ export default function EditStorePage({ params }: { params: { id: string } }) {
       // { siteName, url } 形式の配列かどうか確認
       if (typeof reservationLinks[0] === 'object' && reservationLinks[0] !== null && 'siteName' in reservationLinks[0] && 'url' in reservationLinks[0]) {
         const converted: { [siteName: string]: string } = {}
-        reservationLinks.forEach((item: { siteName: string; url: string }) => {
+        // 型ガード: reservationLinksがArray<{ siteName: string; url: string }>であることを明示
+        const objectArray = reservationLinks as Array<{ siteName: string; url: string }>
+        objectArray.forEach((item: { siteName: string; url: string }) => {
           if (item.siteName && item.url) {
             converted[item.siteName] = item.url
           }
@@ -210,9 +214,15 @@ export default function EditStorePage({ params }: { params: { id: string } }) {
         initialData={{
           storeName: storeData.store_name || '',
           imageUrls: storeData.image_urls || [],
-          imageData: storeData.image_data,
+          imageData: storeData.image_data?.map(item => ({
+            ...item,
+            category: item.category as ImageCategory
+          })),
           menuImageUrls: storeData.menu_image_urls || [],
-          menuImageData: storeData.menu_image_data,
+          menuImageData: storeData.menu_image_data?.map(item => ({
+            ...item,
+            category: item.category as ImageCategory
+          })),
           googleMapLink: storeData.google_map_link || '',
           postalCode: storeData.postal_code || '',
           address1: storeData.address1 || '',

@@ -2,10 +2,10 @@
 
 import { supabaseBrowser } from '@/lib/supabase/browser'
 import { useSearchParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, Suspense } from 'react'
 import PageLayout from '@/components/PageLayout'
 
-export default function LoginPage() {
+function LoginContent() {
   const searchParams = useSearchParams()
   const errorParam = searchParams.get('error')
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -74,6 +74,14 @@ export default function LoginPage() {
         </button>
       </div>
     </PageLayout>
+  )
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div>読み込み中...</div>}>
+      <LoginContent />
+    </Suspense>
   )
 }
 
